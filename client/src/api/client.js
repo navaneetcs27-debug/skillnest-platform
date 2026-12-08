@@ -27,6 +27,16 @@ async function apiRequest(path, { method = 'GET', body, headers = {} } = {}) {
     body: body ? JSON.stringify(body) : undefined,
   });
 
+  const contentType = response.headers.get('content-type') || '';
+  if (!contentType.includes('application/json')) {
+    if (!API_BASE.startsWith('http') && import.meta.env.PROD) {
+      throw new Error(
+        'Backend API URL is not configured. Set VITE_API_URL in Vercel Environment Variables to your deployed Express server URL.'
+      );
+    }
+    throw new Error(`Unexpected response from API (${response.status}).`);
+  }
+
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
     const error = new Error(data.message || `Request failed (${response.status})`);
