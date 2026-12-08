@@ -43,7 +43,7 @@
 - **WordPress Live URL (Hostinger)**: `https://...`
 - **MERN Frontend Live URL**: `https://...`
 - **MERN Backend API URL**: `https://.../api/health`
-- **GitHub Repository URL**: `https://github.com/...`
+- **GitHub Repository URL**: `https://github.com/navaneetcs27-debug/skillnest-platform`
 - **Demo Admin Credentials**: `admin@skillnest.edu` / `Admin@123`
 - **Demo Student Credentials**: `student@skillnest.edu` / `Student@123`
 - **PDF Submission (max 10 pages)**: Print [submission/submission-deck.html](submission/submission-deck.html) and [design/wireframes.html](design/wireframes.html) to PDF (or combine them into one PDF <= 10 pages).
