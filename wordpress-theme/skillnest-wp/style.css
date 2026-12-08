@@ -1,0 +1,193 @@
+/*
+Theme Name: SkillNest Marketing
+Theme URI: https://github.com/your-username/skillnest-platform
+Author: SkillNest Team
+Description: Custom responsive WordPress marketing theme for SkillNest (Home, About, Courses, Contact) designed to pair with the SkillNest MERN dashboard.
+Version: 1.0.0
+License: MIT
+Text Domain: skillnest-wp
+*/
+
+:root {
+  --bg: #f8f7f4;
+  --surface: #ffffff;
+  --muted-bg: #f1efe9;
+  --ink: #18181b;
+  --ink-2: #52525b;
+  --ink-muted: #71717a;
+  --brand: #d9480f;
+  --brand-hover: #b93807;
+  --teal: #0f766e;
+  --border: #e4e4e7;
+  --max: 1120px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+}
+a { color: inherit; text-decoration: none; }
+
+.sn-container {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.sn-header {
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.sn-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+  gap: 1rem;
+}
+
+.sn-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+
+.sn-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  background: var(--brand);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.sn-menu {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 0.4rem;
+}
+
+.sn-menu a {
+  padding: 0.45rem 0.85rem;
+  border-radius: 6px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.sn-menu a:hover,
+.sn-menu .current-menu-item a {
+  background: var(--muted-bg);
+  color: var(--ink);
+}
+
+.sn-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 1.15rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.sn-btn-primary { background: var(--brand); color: #fff; }
+.sn-btn-primary:hover { background: var(--brand-hover); }
+.sn-btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--border); }
+.sn-btn-secondary:hover { background: var(--muted-bg); }
+
+.sn-hero {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 4rem 0 3.25rem;
+}
+
+.sn-hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 2.25rem;
+  align-items: center;
+}
+
+.sn-eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--brand);
+  margin-bottom: 0.75rem;
+  display: inline-block;
+}
+
+.sn-section { padding: 3rem 0; }
+
+.sn-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.sn-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.sn-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.35rem;
+}
+
+.sn-pill {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  background: var(--muted-bg);
+  color: var(--ink-2);
+}
+
+.sn-input, .sn-textarea {
+  width: 100%;
+  padding: 0.62rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  margin-top: 0.35rem;
+}
+
+.sn-footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 1.75rem 0;
+  margin-top: 2.5rem;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 820px) {
+  .sn-hero-grid, .sn-grid-3, .sn-grid-2 { grid-template-columns: 1fr; }
+  .sn-menu { display: none; }
+}

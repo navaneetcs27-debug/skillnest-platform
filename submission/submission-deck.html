@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SkillNest — Assignment Submission Report</title>
+    <style>
+      :root {
+        --ink: #18181b;
+        --muted: #52525b;
+        --line: #e4e4e7;
+        --brand: #d9480f;
+        --bg: #f8f7f4;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 2rem 1.25rem;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        line-height: 1.55;
+      }
+      .doc {
+        max-width: 900px;
+        margin: 0 auto;
+        display: grid;
+        gap: 1.5rem;
+      }
+      .page-card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 2rem;
+      }
+      .tag {
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--brand);
+      }
+      h1, h2, h3 { margin: 0.25rem 0 0.75rem; }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.88rem;
+        margin-top: 0.75rem;
+      }
+      th, td {
+        border: 1px solid var(--line);
+        padding: 0.55rem 0.75rem;
+        text-align: left;
+      }
+      th { background: #f4f4f5; }
+      .print-btn {
+        background: var(--ink);
+        color: #fff;
+        border: none;
+        padding: 0.55rem 1rem;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      @media print {
+        body { background: #fff; padding: 0; }
+        .print-btn { display: none; }
+        .page-card { border: none; page-break-after: always; padding: 0.5in 0; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="doc">
+      <section class="page-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;">
+          <div>
+            <div class="tag">Assignment Submission · Web Developer &amp; UI/UX</div>
+            <h1 style="font-size:1.85rem;">SkillNest — Mini Product Platform Challenge</h1>
+            <p style="color:var(--muted);margin:0;">
+              Architecture, UI/UX Wireframes Summary, WordPress Customization, MERN Implementation &amp; Deployment Links
+            </p>
+          </div>
+          <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+        </div>
+
+        <hr style="border:none;border-top:1px solid var(--line);margin:1.25rem 0;" />
+
+        <h3>Live Links &amp; Credentials (Fill Before Export)</h3>
+        <table>
+          <tr><th>Deliverable</th><th>URL / Details</th></tr>
+          <tr><td>WordPress Site (Hostinger)</td><td>https://your-wordpress-domain.com</td></tr>
+          <tr><td>MERN Frontend Live URL</td><td>https://your-mern-frontend.vercel.app</td></tr>
+          <tr><td>MERN Backend API URL</td><td>https://your-mern-api.onrender.com/api/health</td></tr>
+          <tr><td>GitHub Repository</td><td>https://github.com/your-username/skillnest</td></tr>
+          <tr><td>Demo Video (1–3 mins)</td><td>https://your-loom-or-drive-link</td></tr>
+          <tr><td>Admin Credentials</td><td><code>admin@skillnest.edu</code> / <code>Admin@123</code></td></tr>
+          <tr><td>Student Credentials</td><td><code>student@skillnest.edu</code> / <code>Student@123</code></td></tr>
+        </table>
+      </section>
+
+      <section class="page-card">
+        <div class="tag">Part 1 &amp; Part 2</div>
+        <h2>UI/UX Decisions &amp; WordPress Marketing Site</h2>
+        <p>
+          <strong>UI/UX Approach:</strong> Designed five core screens (Landing, Login/Register, Course Listing, Course Detail, Admin Dashboard)
+          with a restrained warm-paper palette, crisp 1px structural borders, clear seat-availability indicators, and mobile-first responsive grids.
+          Full visual wireframes are provided in <code>design/wireframes.html</code>.
+        </p>
+        <p>
+          <strong>WordPress Customization:</strong> Built a dedicated custom theme (<code>skillnest-wp</code>) rather than relying on a heavy generic builder,
+          providing purpose-built templates for <strong>Home</strong> (<code>front-page.php</code>), <strong>About</strong> (<code>page-about.php</code>),
+          <strong>Courses</strong> (<code>page-courses.php</code>), and <strong>Contact</strong> (<code>page-contact.php</code> with WordPress nonce verification),
+          plus a Customizer setting to point all Enroll CTAs to the live MERN frontend.
+        </p>
+      </section>
+
+      <section class="page-card">
+        <div class="tag">Part 3</div>
+        <h2>MERN Architecture, Data Models &amp; Security</h2>
+        <ul>
+          <li><strong>Models:</strong> <code>User</code> (bcrypt hashed passwords, <code>student</code>/<code>admin</code> roles), <code>Course</code> (courses &amp; workshops, syllabus modules, seat capacity), and <code>Enrollment</code> (unique compound index on <code>{ user, course }</code>).</li>
+          <li><strong>JWT Auth &amp; RBAC:</strong> Registration always assigns <code>student</code> role; <code>protect</code> middleware validates Bearer tokens; <code>requireAdmin</code> guards course creation, updates, deletion, and admin stats.</li>
+          <li><strong>Atomic Seat Management:</strong> Enrollment uses an atomic <code>findOneAndUpdate</code> condition (<code>enrolledCount &lt; seats</code>) to prevent overbooking and rolls back cleanly on duplicate attempts.</li>
+          <li><strong>Frontend Architecture:</strong> Modular React + Vite app using <code>AuthContext</code>, <code>ProtectedRoute</code>, debounced search/URL-synced filters, and a unified <code>CourseFormModal</code> for Admin CRUD.</li>
+        </ul>
+      </section>
+    </div>
+  </body>
+</html>

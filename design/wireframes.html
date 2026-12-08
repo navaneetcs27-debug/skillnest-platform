@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SkillNest — UI/UX Wireframes & Screen Architecture</title>
+    <style>
+      :root {
+        --bg: #f4f4f5;
+        --paper: #ffffff;
+        --ink: #18181b;
+        --muted: #52525b;
+        --line: #d4d4d8;
+        --wire: #e4e4e7;
+        --wire-dark: #a1a1aa;
+        --accent: #d9480f;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 2rem 1.25rem;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.5;
+      }
+      .deck {
+        max-width: 1040px;
+        margin: 0 auto;
+        display: grid;
+        gap: 2rem;
+      }
+      .cover-bar {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 1.5rem 1.75rem;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+      }
+      .print-btn {
+        background: var(--ink);
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        padding: 0.55rem 1rem;
+        font-size: 0.88rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .artboard {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 1.5rem;
+        page-break-inside: avoid;
+      }
+      .artboard-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 0.75rem;
+        margin-bottom: 1.15rem;
+      }
+      .screen-tag {
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--accent);
+      }
+      .frame {
+        border: 2px solid var(--ink);
+        border-radius: 8px;
+        overflow: hidden;
+        background: #fafafa;
+      }
+      .browser-top {
+        background: var(--wire);
+        padding: 0.4rem 0.75rem;
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        border-bottom: 1px solid var(--line);
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--wire-dark);
+      }
+      .wire-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.65rem 1rem;
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+      .wire-body {
+        padding: 1rem;
+      }
+      .box {
+        border: 1.5px dashed var(--wire-dark);
+        background: #fff;
+        border-radius: 6px;
+        padding: 0.75rem;
+      }
+      .solid-box {
+        border: 1px solid var(--line);
+        background: #fff;
+        border-radius: 6px;
+        padding: 0.75rem;
+      }
+      .pill {
+        display: inline-block;
+        padding: 0.15rem 0.5rem;
+        border: 1px solid var(--wire-dark);
+        border-radius: 999px;
+        font-size: 0.7rem;
+        background: #f4f4f5;
+      }
+      .btn-wire {
+        display: inline-block;
+        padding: 0.35rem 0.7rem;
+        border-radius: 5px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        border: 1.5px solid var(--ink);
+        background: var(--ink);
+        color: #fff;
+      }
+      .btn-wire.outline {
+        background: #fff;
+        color: var(--ink);
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.85rem;
+      }
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.75rem;
+      }
+      .grid-4 {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.65rem;
+      }
+      .notes {
+        margin-top: 0.9rem;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+        font-size: 0.83rem;
+        color: var(--muted);
+      }
+      .notes strong {
+        color: var(--ink);
+      }
+      .skeleton-line {
+        height: 8px;
+        background: var(--wire);
+        border-radius: 4px;
+        margin: 0.35rem 0;
+      }
+      @media print {
+        body {
+          background: #fff;
+          padding: 0;
+        }
+        .print-btn {
+          display: none;
+        }
+        .artboard {
+          border: 1px solid #ccc;
+          break-after: page;
+        }
+      }
+      @media (max-width: 720px) {
+        .grid-2,
+        .grid-3,
+        .grid-4,
+        .notes {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="deck">
+      <div class="cover-bar">
+        <div>
+          <div class="screen-tag">Part 1 · UI/UX Wireframes</div>
+          <h1 style="margin: 0.2rem 0 0.25rem; font-size: 1.45rem;">
+            SkillNest — 5-Screen Product Wireframes
+          </h1>
+          <div style="font-size: 0.88rem; color: var(--muted);">
+            Flow: Landing Page → Login/Register → Course Listing → Course Detail → Student & Admin Dashboards
+          </div>
+        </div>
+        <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+      </div>
+
+      <!-- SCREEN 1: LANDING PAGE -->
+      <section class="artboard">
+        <div class="artboard-head">
+          <div>
+            <span class="screen-tag">Screen 01 / 05</span>
+            <h2 style="margin: 0.15rem 0 0; font-size: 1.15rem;">Landing Page (/)</h2>
+          </div>
+          <span style="font-size: 0.8rem; color: var(--muted);">Desktop 12-col · Mobile 1-col</span>
+        </div>
+
+        <div class="frame">
+          <div class="browser-top">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span>skillnest.app/</span>
+          </div>
+          <div class="wire-nav">
+            <span>[Logo] SkillNest</span>
+            <span>Home · Courses & Workshops · My Dashboard</span>
+            <span>[Log in] [Sign up]</span>
+          </div>
+          <div class="wire-body">
+            <div class="grid-2" style="margin-bottom: 0.85rem;">
+              <div class="box">
+                <div class="pill">SkillNest Learning Platform</div>
+                <div style="font-weight: 700; margin: 0.45rem 0 0.25rem;">
+                  H1: Practical short courses & live workshops for students
+                </div>
+                <div class="skeleton-line" style="width: 90%;"></div>
+                <div class="skeleton-line" style="width: 72%;"></div>
+                <div style="margin-top: 0.65rem; display: flex; gap: 0.45rem;">
+                  <span class="btn-wire">Browse Courses</span>
+                  <span class="btn-wire outline">Create Account</span>
+                </div>
+              </div>
+              <div class="solid-box">
+                <div style="font-size: 0.78rem; font-weight: 700; margin-bottom: 0.45rem;">
+                  Open for Enrollment (Live Schedule List)
+                </div>
+                <div class="solid-box" style="padding: 0.45rem; margin-bottom: 0.4rem;">
+                  UI/UX Prototyping Sprint · Sat 11 AM · ₹499
+                </div>
+                <div class="solid-box" style="padding: 0.45rem; margin-bottom: 0.4rem;">
+                  MERN Stack Launchpad · 3 Weeks · ₹1,299
+                </div>
+                <div class="solid-box" style="padding: 0.45rem;">
+                  Prompt Engineering · Sun 5 PM · Free
+                </div>
+              </div>
+            </div>
+
+            <div style="font-size: 0.75rem; font-weight: 700; margin-bottom: 0.45rem;">
+              Subject Quick-Filters + Featured 3-Card Grid
+            </div>
+            <div class="grid-3">
+              <div class="solid-box">
+                <span class="pill">Live Workshop</span>
+                <div style="font-weight: 700; font-size: 0.82rem; margin-top: 0.4rem;">Course Card 1</div>
+                <div class="skeleton-line" style="width: 85%;"></div>
+                <div style="font-size: 0.72rem; margin-top: 0.45rem;">Duration · Seats · [View Details]</div>
+              </div>
+              <div class="solid-box">
+                <span class="pill">Short Course</span>
+                <div style="font-weight: 700; font-size: 0.82rem; margin-top: 0.4rem;">Course Card 2</div>
+                <div class="skeleton-line" style="width: 85%;"></div>
+                <div style="font-size: 0.72rem; margin-top: 0.45rem;">Duration · Seats · [View Details]</div>
+              </div>
+              <div class="solid-box">
+                <span class="pill">Live Workshop</span>
+                <div style="font-weight: 700; font-size: 0.82rem; margin-top: 0.4rem;">Course Card 3</div>
+                <div class="skeleton-line" style="width: 85%;"></div>
+                <div style="font-size: 0.72rem; margin-top: 0.45rem;">Duration · Seats · [View Details]</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="notes">
+          <div><strong>Goal:</strong> Communicate value in 5 seconds and route students directly into live offerings or registration.</div>
+          <div><strong>UX Decision:</strong> Right-hand schedule board replaces generic marketing graphics with clickable upcoming cohorts.</div>
+        </div>
+      </section>
+
+      <!-- SCREEN 2: LOGIN / REGISTER -->
+      <section class="artboard">
+        <div class="artboard-head">
+          <div>
+            <span class="screen-tag">Screen 02 / 05</span>
+            <h2 style="margin: 0.15rem 0 0; font-size: 1.15rem;">Login & Register (/login, /register)</h2>
+          </div>
+          <span style="font-size: 0.8rem; color: var(--muted);">Centered Auth Card · 440px max-width</span>
+        </div>
+
+        <div class="frame">
+          <div class="browser-top">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span>skillnest.app/login &nbsp;|&nbsp; /register</span>
+          </div>
+          <div class="wire-body">
+            <div class="grid-2">
+              <div class="solid-box">
+                <div style="font-weight: 700; font-size: 0.88rem; margin-bottom: 0.5rem;">Login Screen</div>
+                <div class="box" style="margin-bottom: 0.45rem; padding: 0.45rem;">Email Input</div>
+                <div class="box" style="margin-bottom: 0.55rem; padding: 0.45rem;">Password Input (masked)</div>
+                <div class="btn-wire" style="width: 100%; text-align: center;">Sign In (POST /api/auth/login)</div>
+                <div class="solid-box" style="margin-top: 0.6rem; background: #f4f4f5; font-size: 0.74rem;">
+                  Quick-fill Demo Accounts: [Student] [Admin]
+                </div>
+              </div>
+              <div class="solid-box">
+                <div style="font-weight: 700; font-size: 0.88rem; margin-bottom: 0.5rem;">Register Screen</div>
+                <div class="box" style="margin-bottom: 0.4rem; padding: 0.4rem;">Full Name Input</div>
+                <div class="box" style="margin-bottom: 0.4rem; padding: 0.4rem;">Email Address Input</div>
+                <div class="box" style="margin-bottom: 0.4rem; padding: 0.4rem;">Password (min 6 chars)</div>
+                <div class="box" style="margin-bottom: 0.55rem; padding: 0.4rem;">Learning Goal (optional)</div>
+                <div class="btn-wire" style="width: 100%; text-align: center;">Create Account (POST /api/auth/register)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="notes">
+          <div><strong>Security UX:</strong> Role defaults to <code>student</code> on registration; redirects preserve intended destination (e.g., returning to course detail to enroll).</div>
+          <div><strong>Feedback:</strong> Inline validation + server error alert banner above submit button.</div>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: COURSE LISTING -->
+      <section class="artboard">
+        <div class="artboard-head">
+          <div>
+            <span class="screen-tag">Screen 03 / 05</span>
+            <h2 style="margin: 0.15rem 0 0; font-size: 1.15rem;">Course Listing (/courses)</h2>
+          </div>
+          <span style="font-size: 0.8rem; color: var(--muted);">Search + Multi-Filter + Responsive Grid</span>
+        </div>
+
+        <div class="frame">
+          <div class="browser-top">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span>skillnest.app/courses?category=Design&amp;type=workshop</span>
+          </div>
+          <div class="wire-body">
+            <div class="solid-box" style="margin-bottom: 0.75rem; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 0.45rem; font-size: 0.74rem;">
+              <div class="box" style="padding: 0.4rem;">Search title / mentor...</div>
+              <div class="box" style="padding: 0.4rem;">Category ▾</div>
+              <div class="box" style="padding: 0.4rem;">Format ▾</div>
+              <div class="box" style="padding: 0.4rem;">Level ▾</div>
+              <div class="box" style="padding: 0.4rem;">Sort ▾</div>
+            </div>
+            <div class="grid-3">
+              <div class="solid-box">
+                <div style="font-size: 0.72rem; color: var(--accent); font-weight: 700;">DESIGN &amp; UI/UX</div>
+                <div style="font-weight: 700; font-size: 0.82rem;">Figma Sprint</div>
+                <div style="font-size: 0.72rem; color: var(--muted);">Mentor · 4h · 17 seats left</div>
+                <div style="display: flex; justify-content: space-between; margin-top: 0.5rem;">
+                  <strong>₹499</strong><span class="btn-wire outline">View Details</span>
+                </div>
+              </div>
+              <div class="solid-box">
+                <div style="font-size: 0.72rem; color: var(--accent); font-weight: 700;">WEB DEV</div>
+                <div style="font-weight: 700; font-size: 0.82rem;">MERN Launchpad</div>
+                <div style="font-size: 0.72rem; color: var(--muted);">Mentor · 3w · 19 seats left</div>
+                <div style="display: flex; justify-content: space-between; margin-top: 0.5rem;">
+                  <strong>₹1,299</strong><span class="btn-wire outline">View Details</span>
+                </div>
+              </div>
+              <div class="solid-box">
+                <div style="font-size: 0.72rem; color: var(--accent); font-weight: 700;">DATA &amp; AI</div>
+                <div style="font-weight: 700; font-size: 0.82rem;">Prompt Workflows</div>
+                <div style="font-size: 0.72rem; color: var(--muted);">Mentor · 2.5h · Enrolled ✓</div>
+                <div style="display: flex; justify-content: space-between; margin-top: 0.5rem;">
+                  <strong>Free</strong><span class="btn-wire outline">Open Course</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="notes">
+          <div><strong>URL Sync:</strong> Filters sync to query string so filtered catalog views are shareable and survive refresh.</div>
+          <div><strong>Enrolled State:</strong> Cards cross-reference <code>/api/enrollments/me</code> to badge already-enrolled courses.</div>
+        </div>
+      </section>
+
+      <!-- SCREEN 4: COURSE DETAIL PAGE -->
+      <section class="artboard">
+        <div class="artboard-head">
+          <div>
+            <span class="screen-tag">Screen 04 / 05</span>
+            <h2 style="margin: 0.15rem 0 0; font-size: 1.15rem;">Course Detail Page (/courses/:id)</h2>
+          </div>
+          <span style="font-size: 0.8rem; color: var(--muted);">2-Column Layout · Sticky Enrollment Sidebar</span>
+        </div>
+
+        <div class="frame">
+          <div class="browser-top">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span>skillnest.app/courses/675abc...</span>
+          </div>
+          <div class="wire-body">
+            <div style="display: grid; grid-template-columns: 1.6fr 1fr; gap: 0.85rem;">
+              <div>
+                <div class="solid-box" style="margin-bottom: 0.65rem; background: #27272a; color: #fff;">
+                  <span class="pill" style="color: #18181b;">Live Workshop</span>
+                  <div style="font-weight: 700; margin-top: 0.5rem;">UI/UX Prototyping Sprint with Figma</div>
+                </div>
+                <div class="solid-box" style="margin-bottom: 0.65rem;">
+                  <strong style="font-size: 0.8rem;">About &amp; Learning Outcomes</strong>
+                  <div class="skeleton-line"></div>
+                  <div class="skeleton-line" style="width: 70%;"></div>
+                </div>
+                <div class="solid-box">
+                  <strong style="font-size: 0.8rem;">Curriculum Modules</strong>
+                  <div class="box" style="margin-top: 0.4rem; padding: 0.45rem; font-size: 0.74rem;">
+                    Session 1: User Flows &amp; Wireframing
+                  </div>
+                  <div class="box" style="margin-top: 0.35rem; padding: 0.45rem; font-size: 0.74rem;">
+                    Session 2: Component Systems &amp; Prototypes
+                  </div>
+                </div>
+              </div>
+              <div class="solid-box">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem;">
+                  <strong>₹499</strong>
+                  <span class="pill">17 seats left</span>
+                </div>
+                <div style="font-size: 0.75rem; color: var(--muted); margin-bottom: 0.75rem;">
+                  Duration: 4 Hours Live<br />
+                  Schedule: Sat, 11:00 AM IST<br />
+                  Mentor: Ananya Rao
+                </div>
+                <div class="btn-wire" style="width: 100%; text-align: center;">Enroll Now</div>
+                <div style="font-size: 0.72rem; color: var(--muted); margin-top: 0.45rem;">
+                  (Or: "Enrolled · Go to Dashboard" + "Leave Course" when enrolled)
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="notes">
+          <div><strong>Conversion Focus:</strong> Sticky enrollment panel keeps price, seats left, and primary Enroll CTA visible while reading curriculum.</div>
+          <div><strong>Edge Cases:</strong> Handles unauthenticated redirect, duplicate enrollment prevention, and full-cohort disabled state.</div>
+        </div>
+      </section>
+
+      <!-- SCREEN 5: STUDENT & ADMIN DASHBOARDS -->
+      <section class="artboard">
+        <div class="artboard-head">
+          <div>
+            <span class="screen-tag">Screen 05 / 05</span>
+            <h2 style="margin: 0.15rem 0 0; font-size: 1.15rem;">Admin Dashboard (/admin) &amp; Student Dashboard (/dashboard)</h2>
+          </div>
+          <span style="font-size: 0.8rem; color: var(--muted);">Role-Protected Routes (JWT)</span>
+        </div>
+
+        <div class="frame">
+          <div class="browser-top">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span>skillnest.app/admin</span>
+          </div>
+          <div class="wire-body">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+              <strong style="font-size: 0.88rem;">Admin Course Studio</strong>
+              <span class="btn-wire">+ New Course / Workshop</span>
+            </div>
+            <div class="grid-4" style="margin-bottom: 0.75rem;">
+              <div class="solid-box"><div style="font-size: 0.7rem;">Total Offerings</div><strong>8</strong></div>
+              <div class="solid-box"><div style="font-size: 0.7rem;">Courses / Workshops</div><strong>5 / 3</strong></div>
+              <div class="solid-box"><div style="font-size: 0.7rem;">Active Enrollments</div><strong>256</strong></div>
+              <div class="solid-box"><div style="font-size: 0.7rem;">Students</div><strong>142</strong></div>
+            </div>
+            <div class="solid-box">
+              <div style="font-size: 0.75rem; font-weight: 700; margin-bottom: 0.4rem;">
+                Catalog Management Table (Filter + Create/Edit Modal + Delete)
+              </div>
+              <div style="font-size: 0.73rem; border-top: 1px solid var(--line); padding-top: 0.4rem;">
+                UI/UX Prototyping Sprint · Workshop · ₹499 · 18/35 seats · [View] [Edit] [Delete]
+              </div>
+              <div style="font-size: 0.73rem; border-top: 1px solid var(--line); padding-top: 0.4rem; margin-top: 0.35rem;">
+                MERN Stack Launchpad · Course · ₹1,299 · 41/60 seats · [View] [Edit] [Delete]
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="notes">
+          <div><strong>Admin CRUD:</strong> Single modal handles both Create and Edit with dynamic syllabus module rows and seat-count validation.</div>
+          <div><strong>Student Dashboard:</strong> Displays personal KPIs, enrolled courses list, interactive +25% progress bar, and unenroll button.</div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
