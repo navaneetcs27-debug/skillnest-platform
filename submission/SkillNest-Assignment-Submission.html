@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SkillNest — Assignment Submission (Web Developer &amp; UI/UX)</title>
+    <style>
+      :root {
+        --bg: #f8f7f4;
+        --paper: #ffffff;
+        --ink: #18181b;
+        --muted: #52525b;
+        --line: #e4e4e7;
+        --wire: #e4e4e7;
+        --wire-dark: #a1a1aa;
+        --brand: #d9480f;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 1.5rem 1rem;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        line-height: 1.5;
+        font-size: 14px;
+      }
+      .doc { max-width: 920px; margin: 0 auto; display: grid; gap: 1.5rem; }
+      .page {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 1.75rem 2rem;
+        page-break-inside: avoid;
+      }
+      .tag {
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--brand);
+      }
+      h1, h2, h3 { margin: 0.2rem 0 0.65rem; }
+      table { width: 100%; border-collapse: collapse; margin-top: 0.65rem; font-size: 0.86rem; }
+      th, td { border: 1px solid var(--line); padding: 0.5rem 0.7rem; text-align: left; }
+      th { background: #f4f4f5; }
+      .frame { border: 2px solid var(--ink); border-radius: 8px; overflow: hidden; background: #fafafa; margin-top: 0.75rem; }
+      .browser-top { background: var(--wire); padding: 0.35rem 0.7rem; display: flex; align-items: center; gap: 0.4rem; border-bottom: 1px solid var(--line); font-size: 0.72rem; color: var(--muted); }
+      .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--wire-dark); }
+      .wire-nav { display: flex; justify-content: space-between; padding: 0.55rem 0.9rem; background: #fff; border-bottom: 1px solid var(--line); font-size: 0.76rem; font-weight: 600; }
+      .wire-body { padding: 0.85rem; }
+      .box { border: 1.5px dashed var(--wire-dark); background: #fff; border-radius: 5px; padding: 0.6rem; }
+      .solid-box { border: 1px solid var(--line); background: #fff; border-radius: 5px; padding: 0.6rem; }
+      .pill { display: inline-block; padding: 0.12rem 0.45rem; border: 1px solid var(--wire-dark); border-radius: 999px; font-size: 0.68rem; background: #f4f4f5; }
+      .btn-wire { display: inline-block; padding: 0.3rem 0.62rem; border-radius: 5px; font-size: 0.72rem; font-weight: 600; border: 1.5px solid var(--ink); background: var(--ink); color: #fff; }
+      .btn-wire.outline { background: #fff; color: var(--ink); }
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+      .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.65rem; }
+      .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.55rem; }
+      .skeleton { height: 7px; background: var(--wire); border-radius: 4px; margin: 0.3rem 0; }
+      .notes { margin-top: 0.75rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; font-size: 0.82rem; color: var(--muted); }
+      .notes strong { color: var(--ink); }
+      @media print {
+        body { background: #fff; padding: 0; }
+        .page { border: none; border-radius: 0; padding: 0.35in 0; break-after: page; }
+        .page:last-child { break-after: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="doc">
+      <!-- PAGE 1: COVER & LINKS -->
+      <section class="page">
+        <div class="tag">Assignment Submission · Web Developer &amp; UI/UX</div>
+        <h1 style="font-size: 1.75rem;">SkillNest — Mini Product Platform Challenge</h1>
+        <p style="color: var(--muted); margin-top: 0;">
+          A full-stack platform helping students discover short courses and live weekend workshops,
+          complete with UI/UX wireframes, a custom WordPress marketing theme, and a MERN web application.
+        </p>
+
+        <h3 style="margin-top: 1.25rem;">Project Links &amp; Test Credentials</h3>
+        <table>
+          <tr><th>Deliverable</th><th>URL / Details</th></tr>
+          <tr><td>GitHub Repository</td><td>https://github.com/navaneetcs27-debug/skillnest-platform</td></tr>
+          <tr><td>MERN Frontend Live URL</td><td><em>Add your Vercel Production URL before final export</em></td></tr>
+          <tr><td>MERN Backend API URL</td><td><em>Add your Render /api/health URL before final export</em></td></tr>
+          <tr><td>WordPress Marketing Site</td><td><em>Add your Hostinger / WordPress live URL before final export</em></td></tr>
+          <tr><td>Video Explanation (1–3 Mins)</td><td><em>Add your Loom / Google Drive link before final export</em></td></tr>
+          <tr><td>Admin Test Credentials</td><td><code>admin@skillnest.edu</code> / <code>Admin@123</code></td></tr>
+          <tr><td>Student Test Credentials</td><td><code>student@skillnest.edu</code> / <code>Student@123</code></td></tr>
+        </table>
+
+        <h3 style="margin-top: 1.25rem;">Submission Scope</h3>
+        <table>
+          <tr><th>Part</th><th>Implementation Summary</th></tr>
+          <tr><td>1. UI/UX Design</td><td>5 annotated wireframes (Landing, Login/Register, Catalog, Detail, Dashboards)</td></tr>
+          <tr><td>2. WordPress Site</td><td>Custom theme <code>skillnest-wp</code> (Home, About, Courses, Contact + auto-page setup)</td></tr>
+          <tr><td>3. MERN App</td><td>React + Vite frontend, Node/Express REST API, MongoDB + Mongoose, JWT RBAC</td></tr>
+          <tr><td>4. Verification</td><td>5/5 backend API/schema tests passing; Vite production build verified</td></tr>
+        </table>
+      </section>
+
+      <!-- PAGE 2: ARCHITECTURE -->
+      <section class="page">
+        <div class="tag">Architecture &amp; Engineering Decisions</div>
+        <h2>WordPress Customization &amp; MERN System Design</h2>
+
+        <h3>WordPress Marketing Theme (<code>wordpress-theme/skillnest-wp</code>)</h3>
+        <ul>
+          <li>Custom theme with dedicated templates: <code>front-page.php</code> (Home), <code>page-about.php</code> (About), <code>page-courses.php</code> (Courses), and <code>page-contact.php</code> (Contact with WordPress nonce protection).</li>
+          <li><code>after_switch_theme</code> hook in <code>functions.php</code> automatically provisions all four pages, sets Home as the static front page, and creates the Primary Navigation menu upon activation.</li>
+          <li>Theme Customizer setting (<em>SkillNest App Integration</em>) links marketing CTAs directly to the deployed MERN app.</li>
+        </ul>
+
+        <h3>MERN Application (<code>server/</code> &amp; <code>client/</code>)</h3>
+        <ul>
+          <li><strong>Data Models:</strong> <code>User</code> (<code>bcryptjs</code> password hashing, <code>student</code>/<code>admin</code> roles), <code>Course</code> (courses &amp; workshops, highlights, syllabus modules, seats), and <code>Enrollment</code> (unique <code>{ user, course }</code> index + progress tracking).</li>
+          <li><strong>Security &amp; Concurrency:</strong> Registration enforces <code>student</code> role; JWT Bearer middleware (<code>protect</code>, <code>requireAdmin</code>) secures dashboards and admin CRUD; course enrollment uses atomic <code>findOneAndUpdate</code> (<code>enrolledCount &lt; seats</code>) to prevent overbooking.</li>
+          <li><strong>UI/UX Restraint:</strong> Warm-paper surface palette (<code>#F8F7F4</code>), crisp 1px borders, responsive mobile drawer, URL-synced catalog filters, and sticky course-detail enrollment sidebar.</li>
+        </ul>
+      </section>
+
+      <!-- PAGE 3: SCREEN 1 -->
+      <section class="page">
+        <div class="tag">UI/UX Wireframe · Screen 01 / 05</div>
+        <h2>Landing Page (<code>/</code>)</h2>
+        <div class="frame">
+          <div class="browser-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>skillnest.app/</span></div>
+          <div class="wire-nav"><span>[SN] SkillNest</span><span>Home · Courses &amp; Workshops · My Dashboard</span><span>[Log in] [Sign up]</span></div>
+          <div class="wire-body">
+            <div class="grid-2" style="margin-bottom: 0.7rem;">
+              <div class="box">
+                <div class="pill">SkillNest Learning Platform</div>
+                <div style="font-weight: 700; margin: 0.35rem 0 0.2rem;">H1: Practical short courses &amp; live workshops for students</div>
+                <div class="skeleton" style="width: 90%;"></div><div class="skeleton" style="width: 70%;"></div>
+                <div style="margin-top: 0.5rem; display: flex; gap: 0.4rem;"><span class="btn-wire">Browse Courses</span><span class="btn-wire outline">Create Account</span></div>
+              </div>
+              <div class="solid-box">
+                <div style="font-size: 0.75rem; font-weight: 700; margin-bottom: 0.35rem;">Open for Enrollment (Live Schedule Board)</div>
+                <div class="solid-box" style="padding: 0.38rem; margin-bottom: 0.32rem;">UI/UX Prototyping Sprint · Sat 11 AM · ₹499</div>
+                <div class="solid-box" style="padding: 0.38rem; margin-bottom: 0.32rem;">MERN Stack Launchpad · 3 Weeks · ₹1,299</div>
+                <div class="solid-box" style="padding: 0.38rem;">Prompt Engineering · Sun 5 PM · Free</div>
+              </div>
+            </div>
+            <div class="grid-3">
+              <div class="solid-box"><span class="pill">Live Workshop</span><div style="font-weight: 700; margin-top: 0.3rem;">Featured Card 1</div><div class="skeleton"></div></div>
+              <div class="solid-box"><span class="pill">Short Course</span><div style="font-weight: 700; margin-top: 0.3rem;">Featured Card 2</div><div class="skeleton"></div></div>
+              <div class="solid-box"><span class="pill">Live Workshop</span><div style="font-weight: 700; margin-top: 0.3rem;">Featured Card 3</div><div class="skeleton"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <div><strong>Objective:</strong> Communicate SkillNest's short-format value and funnel visitors directly to live cohorts.</div>
+          <div><strong>Responsiveness:</strong> 2-column hero and 3-column featured grid collapse cleanly to 1 column on mobile.</div>
+        </div>
+      </section>
+
+      <!-- PAGE 4: SCREEN 2 -->
+      <section class="page">
+        <div class="tag">UI/UX Wireframe · Screen 02 / 05</div>
+        <h2>Login &amp; Register (<code>/login</code>, <code>/register</code>)</h2>
+        <div class="frame">
+          <div class="browser-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>skillnest.app/login | /register</span></div>
+          <div class="wire-body">
+            <div class="grid-2">
+              <div class="solid-box">
+                <div style="font-weight: 700; margin-bottom: 0.45rem;">Sign In Card</div>
+                <div class="box" style="margin-bottom: 0.4rem;">Email Address Input</div>
+                <div class="box" style="margin-bottom: 0.5rem;">Password Input</div>
+                <div class="btn-wire" style="width: 100%; text-align: center;">Sign In (JWT Auth)</div>
+                <div class="solid-box" style="margin-top: 0.5rem; background: #f4f4f5; font-size: 0.72rem;">Test Accounts: [Student Account] [Admin Account]</div>
+              </div>
+              <div class="solid-box">
+                <div style="font-weight: 700; margin-bottom: 0.45rem;">Register Card</div>
+                <div class="box" style="margin-bottom: 0.35rem;">Full Name Input</div>
+                <div class="box" style="margin-bottom: 0.35rem;">Email Address Input</div>
+                <div class="box" style="margin-bottom: 0.35rem;">Password (min 6 chars)</div>
+                <div class="box" style="margin-bottom: 0.45rem;">Learning Goal (optional)</div>
+                <div class="btn-wire" style="width: 100%; text-align: center;">Create Account</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <div><strong>Flow Continuity:</strong> Redirects return users back to the course they wanted to enroll in after signing in.</div>
+          <div><strong>Role Routing:</strong> Admins route to <code>/admin</code>; students route to <code>/dashboard</code>.</div>
+        </div>
+      </section>
+
+      <!-- PAGE 5: SCREEN 3 -->
+      <section class="page">
+        <div class="tag">UI/UX Wireframe · Screen 03 / 05</div>
+        <h2>Course Listing (<code>/courses</code>)</h2>
+        <div class="frame">
+          <div class="browser-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>skillnest.app/courses?category=Design</span></div>
+          <div class="wire-body">
+            <div class="solid-box" style="margin-bottom: 0.65rem; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 0.4rem; font-size: 0.72rem;">
+              <div class="box">Search title / mentor</div><div class="box">Category</div><div class="box">Format</div><div class="box">Level</div><div class="box">Sort</div>
+            </div>
+            <div class="grid-3">
+              <div class="solid-box"><strong>Figma Prototyping</strong><div style="font-size: 0.72rem; color: var(--muted);">4h Live · 17 seats left</div><div style="margin-top: 0.4rem;"><strong>₹499</strong> · <span class="btn-wire outline">View</span></div></div>
+              <div class="solid-box"><strong>MERN Launchpad</strong><div style="font-size: 0.72rem; color: var(--muted);">3 Weeks · 19 seats left</div><div style="margin-top: 0.4rem;"><strong>₹1,299</strong> · <span class="btn-wire outline">View</span></div></div>
+              <div class="solid-box"><strong>Prompt Workflows</strong><div style="font-size: 0.72rem; color: var(--muted);">2.5h Live · Enrolled</div><div style="margin-top: 0.4rem;"><strong>Free</strong> · <span class="btn-wire outline">Open</span></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <div><strong>Discovery UX:</strong> Debounced search and multi-facet filters sync with URL query parameters.</div>
+          <div><strong>Enrollment Awareness:</strong> Logged-in students immediately see an <em>Enrolled</em> badge on active courses.</div>
+        </div>
+      </section>
+
+      <!-- PAGE 6: SCREEN 4 -->
+      <section class="page">
+        <div class="tag">UI/UX Wireframe · Screen 04 / 05</div>
+        <h2>Course Detail Page (<code>/courses/:id</code>)</h2>
+        <div class="frame">
+          <div class="browser-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>skillnest.app/courses/:id</span></div>
+          <div class="wire-body">
+            <div style="display: grid; grid-template-columns: 1.6fr 1fr; gap: 0.75rem;">
+              <div>
+                <div class="solid-box" style="margin-bottom: 0.5rem; background: #27272a; color: #fff;"><strong>UI/UX Prototyping Sprint with Figma</strong></div>
+                <div class="solid-box" style="margin-bottom: 0.5rem;"><strong>Outcomes Checklist</strong><div class="skeleton"></div><div class="skeleton" style="width: 75%;"></div></div>
+                <div class="solid-box"><strong>Curriculum Modules</strong><div class="box" style="margin-top: 0.35rem;">Session 1: User Flows &amp; Wireframing</div></div>
+              </div>
+              <div class="solid-box">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;"><strong>₹499</strong><span class="pill">17 seats left</span></div>
+                <div style="font-size: 0.72rem; color: var(--muted); margin-bottom: 0.6rem;">Duration · Schedule · Mentor</div>
+                <div class="btn-wire" style="width: 100%; text-align: center;">Enroll Now</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <div><strong>Sticky CTA:</strong> Price, seat availability, and the Enroll button remain accessible while reading modules.</div>
+          <div><strong>Guards:</strong> Disables enrollment if seats are full and swaps to <em>Go to My Dashboard</em> when enrolled.</div>
+        </div>
+      </section>
+
+      <!-- PAGE 7: SCREEN 5 -->
+      <section class="page">
+        <div class="tag">UI/UX Wireframe · Screen 05 / 05</div>
+        <h2>Admin Dashboard (<code>/admin</code>) &amp; Student Dashboard (<code>/dashboard</code>)</h2>
+        <div class="frame">
+          <div class="browser-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>skillnest.app/admin &amp; /dashboard</span></div>
+          <div class="wire-body">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem;">
+              <strong>Admin Course Studio</strong><span class="btn-wire">+ New Course / Workshop</span>
+            </div>
+            <div class="grid-4" style="margin-bottom: 0.6rem;">
+              <div class="solid-box"><div style="font-size: 0.68rem;">Offerings</div><strong>8</strong></div>
+              <div class="solid-box"><div style="font-size: 0.68rem;">Courses / Workshops</div><strong>5 / 3</strong></div>
+              <div class="solid-box"><div style="font-size: 0.68rem;">Enrollments</div><strong>256</strong></div>
+              <div class="solid-box"><div style="font-size: 0.68rem;">Students</div><strong>142</strong></div>
+            </div>
+            <div class="solid-box" style="font-size: 0.72rem;">
+              <strong>Management Table:</strong> Title · Format · Category · Mentor · Price · Seats · [View] [Edit] [Delete]
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <div><strong>Admin CRUD:</strong> Modal form validates title, seats &ge; enrolled count, highlights, and dynamic syllabus modules.</div>
+          <div><strong>Student Dashboard:</strong> Displays enrolled courses, progress bar (+25% step updates), and one-click leave action.</div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
