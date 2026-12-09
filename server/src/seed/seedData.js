@@ -1,3 +1,4 @@
+import { pathToFileURL } from 'node:url';
 import 'dotenv/config';
 import bcrypt from 'bcryptjs';
 import mongoose from 'mongoose';
@@ -286,74 +287,71 @@ const SAMPLE_COURSES = [
   },
 ];
 
-async function seed() {
+/**
+ * Ensures demo accounts and sample courses exist when the database is empty.
+ */
+export async function ensureSeeded({ reset = false } = {}) {
+  const existingAdmin = await User.findOne({ email: 'admin@skillnest.edu' });
+  const existingStudent = await User.findOne({ email: 'student@skillnest.edu' });
+
+  const admin =
+    existingAdmin ||
+    (await User.create({
+      name: 'Aarav Mehta',
+      email: 'admin@skillnest.edu',
+      passwordHash: await bcrypt.hash('Admin@123', 10),
+      role: 'admin',
+      bio: 'Platform Administrator & Curriculum Lead at SkillNest.',
+    }));
+
+  const student =
+    existingStudent ||
+    (await User.create({
+      name: 'Diya Sharma',
+      email: 'student@skillnest.edu',
+      passwordHash: await bcrypt.hash('Student@123', 10),
+      role: 'student',
+      bio: 'Computer Science undergrad exploring UI/UX and full-stack development.',
+    }));
+
+  if (reset) {
+    await Enrollment.deleteMany({});
+    await Course.deleteMany({});
+  }
+
+  let courseCount = await Course.countDocuments();
+  if (courseCount === 0) {
+    const createdCourses = await Course.insertMany(
+      SAMPLE_COURSES.map((course) => ({
+        ...course,
+        createdBy: admin._id,
+      }))
+    );
+    courseCount = createdCourses.length;
+
+    await Enrollment.insertMany([
+      {
+        user: student._id,
+        course: createdCourses[0]._id,
+        status: 'enrolled',
+        progress: 45,
+      },
+      {
+        user: student._id,
+        course: createdCourses[2]._id,
+        status: 'completed',
+        progress: 100,
+      },
+    ]);
+    console.log(`Seeded ${courseCount} courses/workshops and 2 sample enrollments.`);
+  }
+}
+
+async function runCliSeed() {
   try {
     await connectDB();
     console.log('Connected to MongoDB. Seeding SkillNest data...');
-
-    const adminPasswordHash = await bcrypt.hash('Admin@123', 10);
-    const studentPasswordHash = await bcrypt.hash('Student@123', 10);
-
-    const admin = await User.findOneAndUpdate(
-      { email: 'admin@skillnest.edu' },
-      {
-        name: 'Aarav Mehta',
-        email: 'admin@skillnest.edu',
-        passwordHash: adminPasswordHash,
-        role: 'admin',
-        bio: 'Platform Administrator & Curriculum Lead at SkillNest.',
-      },
-      { upsert: true, new: true, setDefaultsOnInsert: true }
-    );
-
-    const student = await User.findOneAndUpdate(
-      { email: 'student@skillnest.edu' },
-      {
-        name: 'Diya Sharma',
-        email: 'student@skillnest.edu',
-        passwordHash: studentPasswordHash,
-        role: 'student',
-        bio: 'Computer Science undergrad exploring UI/UX and full-stack development.',
-      },
-      { upsert: true, new: true, setDefaultsOnInsert: true }
-    );
-
-    const shouldResetCourses = process.argv.includes('--reset');
-    if (shouldResetCourses) {
-      await Enrollment.deleteMany({});
-      await Course.deleteMany({});
-    }
-
-    let courseCount = await Course.countDocuments();
-    if (courseCount === 0) {
-      const createdCourses = await Course.insertMany(
-        SAMPLE_COURSES.map((course) => ({
-          ...course,
-          createdBy: admin._id,
-        }))
-      );
-      courseCount = createdCourses.length;
-
-      // Give the demo student 2 starter enrollments for immediate dashboard preview
-      await Enrollment.insertMany([
-        {
-          user: student._id,
-          course: createdCourses[0]._id,
-          status: 'enrolled',
-          progress: 45,
-        },
-        {
-          user: student._id,
-          course: createdCourses[2]._id,
-          status: 'completed',
-          progress: 100,
-        },
-      ]);
-      console.log(`Inserted ${courseCount} courses/workshops and 2 sample enrollments.`);
-    } else {
-      console.log(`Skipped course seeding (${courseCount} courses already exist). Run with --reset to recreate.`);
-    }
-
+    await ensureSeeded({ reset: process.argv.includes('--reset') });
     console.log('Seed complete!');
     console.log('Admin login:   admin@skillnest.edu / Admin@123');
     console.log('Student login: student@skillnest.edu / Student@123');
@@ -365,4 +363,6 @@ async function seed() {
   }
 }
 
-seed();
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  runCliSeed();
+}
