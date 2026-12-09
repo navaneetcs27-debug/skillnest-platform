@@ -1,0 +1,12 @@
+{
+  "name": "skillnest-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Root scripts for deploying SkillNest backend on Render when Root Directory is left at repo root",
+  "scripts": {
+    "postinstall": "npm --prefix server install",
+    "build": "npm --prefix server install",
+    "start": "npm --prefix server start",
+    "seed": "npm --prefix server run seed"
+  }
+}
